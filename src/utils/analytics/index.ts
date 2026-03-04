@@ -13,7 +13,7 @@ import { calculateMomentum } from './momentum';
 import { calculateBreakProbability } from './probability';
 import { linearRegression, projectCompliance, type Point } from './regression';
 import { runMonteCarloSimulation, type MonteCarloResult } from './montecarlo';
-import { pearsonCorrelation, generateInsights, type CorrelationInsight } from './correlations';
+import { generateInsights, type CorrelationInsight } from './correlations';
 import { calculatePerformanceGlobal } from './performance';
 
 // Re-export individual modules
@@ -22,7 +22,7 @@ export { calculateMomentum } from './momentum';
 export { calculateBreakProbability } from './probability';
 export { linearRegression, projectCompliance } from './regression';
 export { runMonteCarloSimulation } from './montecarlo';
-export { pearsonCorrelation, generateInsights } from './correlations';
+export { generateInsights } from './correlations';
 export { calculatePerformanceGlobal } from './performance';
 export type { MonteCarloResult } from './montecarlo';
 export type { RegressionResult, Point } from './regression';

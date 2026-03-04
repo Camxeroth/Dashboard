@@ -10,7 +10,7 @@ import { mean } from './stats';
  * Returns a value between -1 and 1.
  * Returns 0 if arrays are too short or have zero variance.
  */
-export function pearsonCorrelation(x: number[], y: number[]): number {
+function pearsonCorrelation(x: number[], y: number[]): number {
     const n = Math.min(x.length, y.length);
     if (n < 3) return 0;
 
