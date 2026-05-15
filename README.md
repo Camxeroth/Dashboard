@@ -1,19 +1,25 @@
 # React + TypeScript + Vite
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Esta plantilla proporciona una configuración mínima para trabajar con React en Vite, con soporte para HMR (Hot Module Replacement) y algunas reglas de ESLint preconfiguradas.
 
-Currently, two official plugins are available:
+## Plugins disponibles
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+Actualmente existen dos plugins oficiales para React en Vite:
+
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) — utiliza [Babel](https://babeljs.io/) (o [oxc](https://oxc.rs/) cuando se usa con [rolldown-vite](https://vite.dev/guide/rolldown)) para Fast Refresh.
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) — utiliza [SWC](https://swc.rs/) para Fast Refresh, con tiempos de compilación más rápidos.
 
 ## React Compiler
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+El React Compiler no está habilitado en esta plantilla por su impacto en el rendimiento durante el desarrollo y la compilación. Para activarlo, consulta la [documentación oficial](https://react.dev/learn/react-compiler/installation).
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Configuración de ESLint
+
+### Reglas con verificación de tipos (recomendado para producción)
+
+Si estás desarrollando una aplicación de producción, se recomienda habilitar reglas de lint con verificación de tipos. Actualiza tu `eslint.config.js` de la siguiente manera:
 
 ```js
 export default defineConfig([
@@ -21,29 +27,30 @@ export default defineConfig([
   {
     files: ['**/*.{ts,tsx}'],
     extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
+      // Reemplaza tseslint.configs.recommended con una de las siguientes opciones:
+      tseslint.configs.recommendedTypeChecked,  // Recomendado
+      tseslint.configs.strictTypeChecked,       // Más estricto
+      tseslint.configs.stylisticTypeChecked,    // Reglas estilísticas (opcional)
     ],
     languageOptions: {
       parserOptions: {
         project: ['./tsconfig.node.json', './tsconfig.app.json'],
         tsconfigRootDir: import.meta.dirname,
       },
-      // other options...
     },
   },
 ])
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+### Plugins adicionales para React
+
+Para añadir reglas de lint específicas de React y del DOM, instala los siguientes plugins:
+
+```bash
+npm install -D eslint-plugin-react-x eslint-plugin-react-dom
+```
+
+Luego actualiza tu configuración:
 
 ```js
 // eslint.config.js
@@ -55,19 +62,23 @@ export default defineConfig([
   {
     files: ['**/*.{ts,tsx}'],
     extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
+      reactX.configs['recommended-typescript'], // Reglas para React
+      reactDom.configs.recommended,             // Reglas para React DOM
     ],
     languageOptions: {
       parserOptions: {
         project: ['./tsconfig.node.json', './tsconfig.app.json'],
         tsconfigRootDir: import.meta.dirname,
       },
-      // other options...
     },
   },
 ])
 ```
+
+---
+
+## Tecnologías
+
+![React](https://img.shields.io/badge/React-20232A?style=flat&logo=react&logoColor=61DAFB)
+![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=flat&logo=typescript&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat&logo=vite&logoColor=white)
